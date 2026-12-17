@@ -8,7 +8,7 @@ import { useApp } from './store.jsx'
 import { PETS } from './data.js'
 
 const base = import.meta.env.BASE_URL
-export const imgSrc = (name) => `${base}img/${name}.png`
+export const imgSrc = (name) => `${base}img/${name}.webp`
 
 // ---------- картинки из Nano Banana с запасным вариантом ----------
 const ICONS = {
@@ -228,9 +228,7 @@ export function PushBanner() {
         }}
         className="flex w-full items-center gap-3 rounded-[22px] bg-white/85 p-3 text-left shadow-[0_12px_40px_rgba(20,20,20,0.18)] backdrop-blur-xl"
       >
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky">
-          <PawPrint size={20} className="text-white" fill="white" />
-        </span>
+        <AppIcon size={40} />
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wide text-muted">
             PetSafe <span className="normal-case tracking-normal">{t('just_now')}</span>
@@ -303,6 +301,25 @@ export function EmergencyModal() {
         </div>
       </div>
     </div>
+  )
+}
+
+export function AppIcon({ size = 40 }) {
+  const [failed, setFailed] = useState(false)
+  if (failed)
+    return (
+      <span className="grid shrink-0 place-items-center rounded-xl bg-sky" style={{ width: size, height: size }}>
+        <PawPrint size={size / 2} className="text-white" fill="white" />
+      </span>
+    )
+  return (
+    <img
+      src={imgSrc('app-icon')}
+      alt=""
+      onError={() => setFailed(true)}
+      className="shrink-0 rounded-[24%] object-cover"
+      style={{ width: size, height: size }}
+    />
   )
 }
 

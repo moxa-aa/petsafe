@@ -29,6 +29,7 @@ export default function Health() {
   const idx = ORDER.indexOf(m)
   const shift = (d) => setHealthMetric(ORDER[(idx + d + ORDER.length) % ORDER.length])
 
+  const centerImg = m === 'activity' ? pet.img.hero : m === 'sleep' ? pet.img.sleeping : pet.img.sitting
   const age = pet.age.years ? t('years', { v: pet.age.years }) : t('months', { v: pet.age.months })
 
   const hrDay = useMemo(() => makeDayHistory(pet, 'hr'), [pet])
@@ -80,10 +81,11 @@ export default function Health() {
         <div className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[28px] border-[#eef0f6]" />
         <div className="absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-sky-soft to-white" />
         <Photo
-          name={pet.img.sitting}
+          key={centerImg}
+          name={centerImg}
           emoji={pet.emoji}
           emojiSize={110}
-          className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-[54%] drop-shadow-[0_16px_20px_rgba(40,70,100,0.2)]"
+          className="fade-in absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-[54%] drop-shadow-[0_16px_20px_rgba(40,70,100,0.2)]"
         />
         {ORDER.map((k) => (
           <button
@@ -114,7 +116,7 @@ export default function Health() {
         <div className="text-center">
           <div className="text-[13px] font-medium uppercase tracking-wider text-muted">{t(`m_${m}`)}</div>
           <div
-            className={`text-[52px] font-semibold leading-[1.05] tabular-nums ${v.level === 'danger' ? 'text-coral' : v.level === 'warn' ? 'text-amber-deep' : ''}`}
+            className={`${String(v.value).length > 7 ? 'text-[38px] py-1.5' : 'text-[52px]'} font-semibold leading-[1.05] tabular-nums ${v.level === 'danger' ? 'text-coral' : v.level === 'warn' ? 'text-amber-deep' : ''}`}
           >
             {v.value}
           </div>

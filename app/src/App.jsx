@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { PawPrint } from 'lucide-react'
 import { useApp } from './store.jsx'
-import { BottomNav, EmergencyModal, PushBanner, StatusBar, Toast } from './ui.jsx'
+import { AppIcon, BottomNav, EmergencyModal, PushBanner, StatusBar, Toast } from './ui.jsx'
 import Onboarding from './screens/Onboarding.jsx'
 import Pairing from './screens/Pairing.jsx'
 import Home from './screens/Home.jsx'
@@ -47,9 +46,7 @@ export default function App() {
       {/* подпись слева — только на широком экране */}
       <aside className="hidden max-w-[340px] xl:block">
         <div className="mb-6 flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-deep">
-            <PawPrint className="text-white" fill="white" size={24} />
-          </span>
+          <AppIcon size={52} />
           <span className="text-[28px] font-semibold tracking-tight">
             Pet<span className="rounded-md bg-sky px-1">Safe</span>
           </span>

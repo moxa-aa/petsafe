@@ -1,0 +1,13 @@
+{
+  "name": "PetSafe — умный ошейник",
+  "short_name": "PetSafe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#a7d8f2",
+  "icons": [
+    { "src": "img/app-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/app-icon.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }
+  ]
+}

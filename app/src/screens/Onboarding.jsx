@@ -61,7 +61,7 @@ export default function Onboarding() {
             name={s.img}
             emoji={s.emoji}
             emojiSize={150}
-            className="float-y h-[370px] w-[370px] drop-shadow-[0_24px_30px_rgba(40,90,130,0.25)]"
+            className="float-y h-[345px] w-[345px] drop-shadow-[0_24px_30px_rgba(40,90,130,0.25)]"
           />
         </div>
       </div>

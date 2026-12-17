@@ -22,7 +22,7 @@ export function useMetricValues() {
     hr: { value: Math.round(sim.hr), unit: t('u_bpm'), level: status.hr },
     temp: { value: n(sim.temp, 1), unit: '°C', level: status.temp },
     activity: { value: n(sim.distanceKm, 1), unit: t('u_km'), level: 'ok', sub: t('active_min', { v: sim.activeMin }) },
-    sleep: { value: `${sleepH}${t('u_h')} ${sleepM}`, unit: t('u_min'), level: 'ok' },
+    sleep: { value: t('u_h').length > 1 ? `${sleepH} ${t('u_h')} ${sleepM}` : `${sleepH}${t('u_h')} ${sleepM}`, unit: t('u_min'), level: 'ok' },
   }
 }
 
@@ -145,7 +145,7 @@ export default function Home() {
                   }`}
                 >
                   <div className="px-2.5 pb-2 pt-2">
-                    <div className="truncate pr-10 text-[15px] font-medium">{t(`m_${m}`)}</div>
+                    <div className="truncate pr-8 text-[14px] font-medium">{t(`m_${m}`)}</div>
                     <div className="mt-1">
                       <LevelChip level={v.level} className="!px-2 !py-0.5 !text-[10px]" />
                     </div>

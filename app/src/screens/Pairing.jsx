@@ -40,11 +40,11 @@ export default function Pairing() {
       </div>
 
       {/* питомец на голубом облаке */}
-      <div className="absolute inset-x-0 top-[226px] h-[262px]">
-        <div className="absolute left-1/2 top-[30px] h-[200px] w-[200px] -translate-x-1/2 rounded-full bg-sky/50" />
+      <div className="absolute inset-x-0 top-[244px] h-[248px]">
+        <div className="absolute left-1/2 top-[34px] h-[184px] w-[184px] -translate-x-1/2 rounded-full bg-sky/50" />
         {!ready && (
           <div
-            className="absolute left-1/2 top-[30px] h-[200px] w-[200px] -translate-x-1/2 rounded-full bg-sky"
+            className="absolute left-1/2 top-[34px] h-[184px] w-[184px] -translate-x-1/2 rounded-full bg-sky"
             style={{ animation: 'pulse-ring 1.8s ease-out infinite' }}
           />
         )}
@@ -55,13 +55,20 @@ export default function Pairing() {
           />
           <path fill="#c9e8f8" d="M0 96c30-20 60-18 84-4 26-22 70-22 96 0 28-20 72-18 98 2 28-16 74-14 112 4v16H0z" />
         </svg>
+        {/* модуль ошейника с сигналом */}
+        <div className="float-y absolute right-7 top-[26px] z-10 grid h-[74px] w-[74px] place-items-center rounded-[24px] bg-white shadow-[0_12px_30px_rgba(40,70,100,0.16)]">
+          {!ready && (
+            <span className="absolute inset-0 rounded-[24px] bg-mint-deep/30" style={{ animation: 'pulse-ring 1.6s ease-out infinite' }} />
+          )}
+          <Photo name="collar-module" emoji="📟" emojiSize={34} className="relative h-[58px] w-[58px]" />
+        </div>
         <PawOutline className="absolute left-8 top-6 h-10 w-10 -rotate-12" stroke="#a7d8f2" width={4} />
-        <PawOutline className="absolute right-10 top-16 h-8 w-8 rotate-12" stroke="#a7d8f2" width={4} />
+        <PawOutline className="absolute left-14 top-[120px] h-8 w-8 rotate-12" stroke="#a7d8f2" width={4} />
         <Photo
           name={pet.img.sitting}
           emoji={pet.emoji}
           emojiSize={130}
-          className="float-y absolute bottom-4 left-1/2 h-[250px] w-[250px] -translate-x-1/2 drop-shadow-[0_18px_24px_rgba(40,90,130,0.25)]"
+          className="float-y absolute bottom-2 left-1/2 h-[218px] w-[218px] -translate-x-1/2 drop-shadow-[0_18px_24px_rgba(40,90,130,0.25)]"
         />
       </div>
 
