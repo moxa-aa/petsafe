@@ -1,0 +1,5 @@
+node_modules/
+dist/
+tools/.venv/
+assets-raw/
+.DS_Store
