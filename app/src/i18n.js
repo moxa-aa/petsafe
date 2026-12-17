@@ -209,6 +209,9 @@ const dict = {
   nav_health: { ru: 'Здоровье', uz: 'Salomatlik', en: 'Health' },
   nav_profile: { ru: 'Профиль', uz: 'Profil', en: 'Profile' },
 
+  scan_title: { ru: 'Откройте на телефоне', uz: 'Telefonda oching', en: 'Open on your phone' },
+  scan_sub: { ru: 'Наведите камеру на QR-код', uz: 'Kamerani QR-kodga qarating', en: 'Point your camera at the QR code' },
+
   // --- подпись на компьютере ---
   caption_title: { ru: 'Прототип приложения\nумного ошейника', uz: "Aqlli bo'yinbog'\nilovasi prototipi", en: 'Smart collar\napp prototype' },
   caption_sub: {

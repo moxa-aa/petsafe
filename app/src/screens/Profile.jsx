@@ -16,7 +16,7 @@ export default function Profile() {
   ]
 
   return (
-    <div className="h-full overflow-y-auto no-scrollbar pb-32">
+    <div className="h-full scroll-y no-scrollbar pb-32">
       {/* голубая шапка с питомцем */}
       <div className="relative h-[300px] bg-sky">
         <CloudEdge className="absolute -bottom-[56px] left-0 h-[60px] w-full" />

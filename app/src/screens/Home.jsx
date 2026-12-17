@@ -49,7 +49,7 @@ export default function Home() {
   const statusIcon = { ok: 'status-ok', warn: 'warning', danger: 'sos' }[status.overall]
 
   return (
-    <div className="h-full overflow-y-auto no-scrollbar pb-32">
+    <div className="h-full scroll-y no-scrollbar pb-32">
       {/* голубая шапка */}
       <header
         className={`rounded-b-[40px] px-5 pb-6 pt-[calc(var(--top)+6px)] transition-colors duration-500 ${

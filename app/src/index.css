@@ -64,6 +64,7 @@ button {
 }
 .float-y {
   animation: float-y 4s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes pulse-ring {
@@ -125,9 +126,12 @@ button {
   font-family: inherit;
   background: #eef2f5;
 }
+.leaflet-container {
+  background: #eef3f7 !important;
+}
 .leaflet-tile-pane {
-  /* мягкая пастельная карта, как в примере Tido */
-  filter: saturate(0.45) brightness(1.06) contrast(0.92) hue-rotate(-8deg);
+  /* мягкая пастельная карта, как в примере Tido. Прозрачность дешевле фильтра на телефонах */
+  opacity: 0.72;
 }
 .leaflet-control-attribution {
   font-size: 8px !important;
@@ -204,13 +208,35 @@ button {
 
 /* ---------- рамка телефона / мобильный режим ---------- */
 .phone-screen {
+  --top: max(env(safe-area-inset-top), 14px);
+}
+.phone-screen.framed {
   --top: 54px;
 }
 @media (max-width: 519px) {
-  .phone-screen {
-    --top: max(env(safe-area-inset-top), 14px);
+  /* на телефоне прокручивается только экран приложения, а не вся страница */
+  html,
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #fff;
   }
   .phone-only {
     display: none !important;
   }
+}
+
+/* области прокрутки внутри экранов */
+.scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+button,
+a,
+label {
+  touch-action: manipulation;
 }

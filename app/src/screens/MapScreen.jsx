@@ -35,7 +35,7 @@ export default function MapScreen() {
       <div className="absolute inset-x-4 top-[calc(var(--top)+4px)] z-10">
         <button
           onClick={switchPet}
-          className="flex w-full items-center gap-3 rounded-[28px] bg-white/95 p-2 pr-3 text-left shadow-[0_10px_30px_rgba(20,20,20,0.12)] backdrop-blur active:scale-[0.99]"
+          className="flex w-full items-center gap-3 rounded-[28px] bg-white p-2 pr-3 text-left shadow-[0_10px_30px_rgba(20,20,20,0.12)] active:scale-[0.99]"
         >
           <PetAvatar petId={petId} size={46} ring="#dff1fb" />
           <div className="min-w-0 flex-1">
@@ -68,16 +68,15 @@ export default function MapScreen() {
         )}
       </div>
 
-      <button
-        onClick={() => setRecenter((r) => r + 1)}
-        aria-label="recenter"
-        className="absolute bottom-[400px] right-4 z-10 grid h-12 w-12 place-items-center rounded-full bg-white shadow-[0_8px_20px_rgba(20,20,20,0.15)] active:scale-90"
-      >
-        <LocateFixed size={20} />
-      </button>
-
       {/* нижняя панель */}
-      <div className="sheet-up absolute inset-x-0 bottom-0 z-10 rounded-t-[36px] bg-white px-5 pb-[112px] pt-3 shadow-[0_-10px_40px_rgba(20,20,20,0.1)]">
+      <div className="sheet-up absolute inset-x-0 bottom-0 z-10 rounded-t-[36px] bg-white px-5 pb-[calc(96px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_40px_rgba(20,20,20,0.1)]">
+        <button
+          onClick={() => setRecenter((r) => r + 1)}
+          aria-label="recenter"
+          className="absolute -top-16 right-4 grid h-12 w-12 place-items-center rounded-full bg-white shadow-[0_8px_20px_rgba(20,20,20,0.15)] active:scale-90"
+        >
+          <LocateFixed size={20} />
+        </button>
         <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-cloud" />
         <div className="flex items-center gap-3">
           <Icon3D name={status.zone === 'ok' ? 'location' : 'search'} size={48} />

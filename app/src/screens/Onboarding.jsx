@@ -36,17 +36,22 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-white">
-      {/* голубой блок с облачным краем */}
-      <div className="absolute inset-x-0 top-0 h-[455px] bg-sky" onPointerDown={onDown} onPointerUp={onUp}>
-        <CloudEdge className="absolute -bottom-[56px] left-0 h-[60px] w-full" />
+    <div className="flex h-full w-full flex-col overflow-hidden bg-white">
+      {/* голубой блок с облачным краем: занимает всё свободное место */}
+      <div
+        className="relative min-h-[230px] flex-1 bg-sky"
+        style={{ touchAction: 'pan-y' }}
+        onPointerDown={onDown}
+        onPointerUp={onUp}
+      >
+        <CloudEdge className="absolute -bottom-[42px] left-0 z-[1] h-[46px] w-full" />
 
         <div className="absolute left-6 top-[calc(var(--top)+10px)] z-10 text-[30px] font-medium tracking-tight">
           Pet<span className="ml-0.5 bg-sky-deep/70 px-1">Safe</span>
         </div>
         <button
           onClick={cycleLang}
-          className="absolute right-5 top-[calc(var(--top)+12px)] z-10 rounded-full bg-white/70 px-3 py-1.5 text-[13px] font-semibold backdrop-blur active:scale-95"
+          className="absolute right-5 top-[calc(var(--top)+12px)] z-10 rounded-full bg-white/80 px-3 py-1.5 text-[13px] font-semibold active:scale-95"
         >
           {LANGS.find((l) => l.id === lang).short}
         </button>
@@ -54,21 +59,21 @@ export default function Onboarding() {
         {/* белые лапки */}
         <PawOutline className="absolute right-6 top-[calc(var(--top)+58px)] h-20 w-20 rotate-[18deg]" width={3.2} />
         <PawOutline className="absolute right-24 top-[calc(var(--top)+40px)] h-12 w-12 -rotate-12 opacity-80" width={3.6} />
-        <PawOutline className="absolute left-4 top-[300px] h-10 w-10 rotate-[-28deg] opacity-60" width={4} />
+        <PawOutline className="absolute bottom-16 left-4 h-10 w-10 rotate-[-28deg] opacity-60" width={4} />
 
-        <div key={i} className="absolute inset-x-0 top-[calc(var(--top)+50px)] bottom-[-70px] flex items-center justify-center fade-in">
+        <div key={i} className="fade-in absolute inset-x-0 bottom-[-34px] top-[calc(var(--top)+54px)] z-[2] flex items-center justify-center">
           <Photo
             name={s.img}
             emoji={s.emoji}
             emojiSize={150}
-            className="float-y h-[345px] w-[345px] drop-shadow-[0_24px_30px_rgba(40,90,130,0.25)]"
+            className="float-y h-full max-h-[360px] w-full max-w-[360px] drop-shadow-[0_24px_30px_rgba(40,90,130,0.25)]"
           />
         </div>
       </div>
 
       {/* текст */}
-      <div className="absolute inset-x-0 top-[520px] px-7">
-        <div className="mb-5 flex gap-1.5">
+      <div className="relative z-[3] shrink-0 px-7 pt-12">
+        <div className="mb-4 flex gap-1.5">
           {SLIDES.map((_, k) => (
             <button
               key={k}
@@ -78,16 +83,16 @@ export default function Onboarding() {
             />
           ))}
         </div>
-        <h1 key={`t${i}`} className="fade-in whitespace-pre-line text-[46px] font-medium leading-[1.02] tracking-tight">
+        <h1 key={`t${i}`} className="fade-in whitespace-pre-line text-[clamp(34px,6.2dvh,46px)] font-medium leading-[1.02] tracking-tight">
           {t(s.title)}
         </h1>
-        <p key={`s${i}`} className="fade-in mt-3 max-w-[290px] text-[15px] leading-snug text-muted">
+        <p key={`s${i}`} className="fade-in mt-3 max-w-[300px] text-[15px] leading-snug text-muted">
           {t(s.sub)}
         </p>
       </div>
 
       {/* кнопки */}
-      <div className="absolute inset-x-6 bottom-[max(34px,env(safe-area-inset-bottom))] flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3 px-6 pb-[max(28px,env(safe-area-inset-bottom))] pt-6">
         <button
           onClick={prev}
           aria-label="back"

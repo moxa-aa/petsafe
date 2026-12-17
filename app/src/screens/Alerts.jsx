@@ -29,7 +29,7 @@ export default function Alerts() {
   }
 
   return (
-    <div className="h-full overflow-y-auto no-scrollbar pb-12">
+    <div className="h-full scroll-y no-scrollbar pb-12">
       <div className="flex items-center justify-between px-5 pt-[calc(var(--top)+6px)]">
         <CircleBtn onClick={() => go('home')} className="!bg-cloud" label="back">
           <ArrowLeft size={20} />

@@ -55,7 +55,7 @@ export default function Health() {
     m === 'hr' ? t(`in_hr_${status.hr}`) : m === 'temp' ? t(`in_temp_${status.temp}`) : m === 'activity' ? t('in_activity', { name: petName(petId), v: sim.activeMin }) : t('in_sleep')
 
   return (
-    <div className="h-full overflow-y-auto no-scrollbar bg-gradient-to-b from-white to-[#f6f8fb] pb-32">
+    <div className="h-full scroll-y no-scrollbar bg-gradient-to-b from-white to-[#f6f8fb] pb-32">
       {/* шапка как «Details» */}
       <div className="flex items-center justify-between px-5 pt-[calc(var(--top)+6px)]">
         <CircleBtn onClick={() => go('home')} className="!bg-cloud" label="back">

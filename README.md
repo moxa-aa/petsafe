@@ -24,3 +24,7 @@ tools/.venv/bin/python tools/prepare_images.py
 
 ## Стек
 Vite · React · Tailwind CSS · Leaflet + OpenStreetMap · Recharts · GitHub Pages
+
+## QR-код
+`qr-petsafe.png` — карточка с QR для слайда или печати, `qr-petsafe-only.png` — только код.
+Пересоздать: `tools/.venv/bin/python tools/make_qr.py`
